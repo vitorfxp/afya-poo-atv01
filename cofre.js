@@ -17,9 +17,6 @@ class CofreDigital {
   get dono() {
     return this.#dono;
   }
-  get senha() {
-    return this.#senha;
-  }
   get estaAberto() {
     return this.#estaAberto ? "Aberto" : "Fechado";
   }
@@ -49,7 +46,7 @@ class CofreDigital {
   }
 
   resetCofre(senhaAdmin) {
-    if (senhaAdmin) {
+    if (senhaAdmin !== "admin123") {
       this.#numeroTentativasErradas = 0;
       console.log(`O cofre do dono ${this.#dono} foi desbloqueado`);
     }
@@ -69,7 +66,7 @@ class CofreDigital {
   }
 }
 
-const cofre = new CofreDigital("JV LINDAO", "12345678");
+const cofre = new CofreDigital("JV LINDA", "12345678");
 
 console.log(
   cofre.dono,
